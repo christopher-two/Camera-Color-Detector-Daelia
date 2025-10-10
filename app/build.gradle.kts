@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "org.christophertwo.daelia.colorselector"
+    namespace = "org.christophertwo.daelia.cameracolordetector"
     compileSdk = 36
 
     defaultConfig {
@@ -64,6 +64,19 @@ dependencies {
     //Utils
     implementation(libs.material.kolor)
     implementation(libs.composeIcons.fontAwesome)
+    implementation(libs.androidx.palette.ktx)
+
+    //Camera X
+    implementation(libs.androidx.camera.core)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.video)
+    implementation(libs.androidx.camera.view)
+    implementation(libs.androidx.camera.mlkit.vision)
+    implementation(libs.androidx.camera.extensions)
+
+    //Accompanist
+    implementation(libs.accompanist.permissions)
 
     //Test & Debug
     testImplementation(libs.junit)

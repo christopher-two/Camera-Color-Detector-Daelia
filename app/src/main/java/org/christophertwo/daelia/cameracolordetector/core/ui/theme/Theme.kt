@@ -1,4 +1,4 @@
-package org.christophertwo.daelia.colorselector.ui.theme
+package org.christophertwo.daelia.cameracolordetector.core.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
@@ -8,7 +8,7 @@ import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamiccolor.ColorSpec
 
 @Composable
-fun ColorSelectorTheme(
+fun CameraColorDetectorTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {

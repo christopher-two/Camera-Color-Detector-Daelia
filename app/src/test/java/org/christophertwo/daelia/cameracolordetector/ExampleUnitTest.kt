@@ -1,4 +1,4 @@
-package org.christophertwo.daelia.colorselector
+package org.christophertwo.daelia.cameracolordetector
 
 import org.junit.Test
 

@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ColorSelector"
+rootProject.name = "CameraColorDetector"
 include(":app")
  
