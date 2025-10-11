@@ -6,6 +6,4 @@ import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 val ViewModelModule: Module
-    get() = module {
-        viewModelOf(::CameraViewModel)
-    }
+    get() = module { viewModelOf(::CameraViewModel) }

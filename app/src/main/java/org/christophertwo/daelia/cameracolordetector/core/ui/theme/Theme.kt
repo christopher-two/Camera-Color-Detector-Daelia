@@ -1,7 +1,12 @@
 package org.christophertwo.daelia.cameracolordetector.core.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialTheme.colorScheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.materialkolor.DynamicMaterialTheme
 import com.materialkolor.PaletteStyle
@@ -13,10 +18,17 @@ fun CameraColorDetectorTheme(
     content: @Composable () -> Unit
 ) {
     DynamicMaterialTheme(
-        seedColor = Color(0xFF000000),
+        seedColor = Color(0xFFFFC107),
         isDark = darkTheme,
-        style = PaletteStyle.Monochrome,
+        style = PaletteStyle.Expressive,
         specVersion = ColorSpec.SpecVersion.SPEC_2025,
-        content = content
+        content = {
+            Surface(
+                color = colorScheme.background,
+                contentColor = colorScheme.onBackground,
+                modifier = Modifier.fillMaxSize(),
+                content = content
+            )
+        }
     )
 }

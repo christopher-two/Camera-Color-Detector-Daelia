@@ -13,11 +13,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            CameraColorDetectorTheme {
-                CameraRoot(
-                    viewModel = koinViewModel()
-                )
-            }
+            CameraColorDetectorTheme(content = { CameraRoot(viewModel = koinViewModel()) })
         }
     }
 }

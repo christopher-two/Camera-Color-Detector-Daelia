@@ -19,6 +19,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,6 +39,9 @@ import compose.icons.FontAwesomeIcons
 import compose.icons.fontawesomeicons.Solid
 import compose.icons.fontawesomeicons.solid.Camera
 
+/**
+ * Componente principal para la detección de color usando la cámara
+ */
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun CameraColorDetectorComponent(
@@ -50,122 +54,175 @@ fun CameraColorDetectorComponent(
 ) {
     val isScreenOff = luminance > 200
     var shouldCapture by remember { mutableStateOf(false) }
-
-    Box(modifier = Modifier.fillMaxSize()) {
-        // Cámara visible de fondo
-        CameraView(
-            onColorDetected = { color, hex ->
-                setDominantColor(color)
-                setDominantColorHex(hex)
-                if (shouldCapture) {
-                    shouldCapture = false // Reset después de capturar
-                }
-            },
-            onLuminanceDetected = { lum -> setLuminance(lum) },
-            captureMode = true,
-            shouldCapture = { shouldCapture }
-        )
-
-        // Overlay de advertencia si hay demasiada luz
-        if (isScreenOff) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.7f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "Demasiada luz",
-                    color = Color.White,
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold
-                )
+    CameraView(
+        onColorDetected = { color, hex ->
+            setDominantColor(color)
+            setDominantColorHex(hex)
+            if (shouldCapture) {
+                shouldCapture = false
             }
+        },
+        onLuminanceDetected = { lum -> setLuminance(lum) },
+        captureMode = true,
+        shouldCapture = { shouldCapture }
+    )
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Transparent),
+        verticalArrangement = Arrangement.Bottom,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        if (isScreenOff) {
+            OverlayLightWarning()
         }
+        Spacer(modifier = Modifier.weight(1f))
+        CaptureButton(onCapture = { shouldCapture = true })
 
-        // Botón de captura
-        FloatingActionButton(
-            onClick = { shouldCapture = true },
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 200.dp)
-                .size(72.dp),
-            containerColor = Color.White,
-            shape = CircleShape
-        ) {
-            Icon(
-                imageVector = FontAwesomeIcons.Solid.Camera,
-                contentDescription = "Capturar",
-                tint = Color.Black,
-                modifier = Modifier.size(36.dp)
-            )
-        }
+        ColorInfoCard(
+            dominantColor = dominantColor,
+            dominantColorHex = dominantColorHex,
+            luminance = luminance
+        )
+    }
+}
 
-        // Card flotante con la información del color
-        Card(
+/**
+ * Overlay de advertencia cuando hay demasiada luz
+ */
+@Composable
+private fun OverlayLightWarning() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.7f)),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "Demasiada luz",
+            color = Color.White,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+/**
+ * Botón flotante para capturar el color
+ */
+@Composable
+private fun CaptureButton(
+    onCapture: () -> Unit
+) {
+    FloatingActionButton(
+        onClick = onCapture,
+        modifier = Modifier.size(72.dp),
+        containerColor = colorScheme.primaryContainer,
+        shape = CircleShape
+    ) {
+        Icon(
+            imageVector = FontAwesomeIcons.Solid.Camera,
+            contentDescription = "Capturar",
+            tint = colorScheme.onPrimaryContainer,
+            modifier = Modifier.size(36.dp)
+        )
+    }
+}
+
+/**
+ * Tarjeta que muestra la información del color detectado
+ */
+@Composable
+private fun ColorInfoCard(
+    dominantColor: Color,
+    dominantColorHex: String,
+    luminance: Double
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = colorScheme.surfaceContainer.copy(alpha = 0.95f)
+        ),
+        elevation = CardDefaults.cardElevation(8.dp)
+    ) {
+        Column(
             modifier = Modifier
-                .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .padding(16.dp),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = Color.White.copy(alpha = 0.95f)
-            ),
-            elevation = CardDefaults.cardElevation(8.dp)
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+            Text(
+                text = "Color Detectado",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "Color Detectado",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                ColorPreview(color = dominantColor)
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                ColorDetails(
+                    color = dominantColor,
+                    hexValue = dominantColorHex,
+                    luminance = luminance
                 )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                // Muestra del color
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(80.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(dominantColor)
-                            .border(2.dp, Color.Gray, RoundedCornerShape(12.dp))
-                    )
-
-                    Spacer(modifier = Modifier.width(16.dp))
-
-                    Column {
-                        Text(
-                            text = "HEX: $dominantColorHex",
-                            color = Color.Black,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "RGB: (${(dominantColor.red * 255).toInt()}, ${(dominantColor.green * 255).toInt()}, ${(dominantColor.blue * 255).toInt()})",
-                            color = Color.DarkGray,
-                            fontSize = 14.sp
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "Lum: ${"%.2f".format(luminance)}",
-                            color = Color.DarkGray,
-                            fontSize = 14.sp
-                        )
-                    }
-                }
             }
         }
+    }
+}
+
+/**
+ * Vista previa del color detectado
+ */
+@Composable
+private fun ColorPreview(color: Color) {
+    Box(
+        modifier = Modifier
+            .size(80.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(color)
+            .border(2.dp, colorScheme.outlineVariant, RoundedCornerShape(12.dp))
+    )
+}
+
+/**
+ * Detalles del color (HEX, RGB, Luminancia)
+ */
+@Composable
+private fun ColorDetails(
+    color: Color,
+    hexValue: String,
+    luminance: Double
+) {
+    Column {
+        Text(
+            text = "HEX: $hexValue",
+            color = colorScheme.onSurface,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = "RGB: (${(color.red * 255).toInt()}, ${(color.green * 255).toInt()}, ${(color.blue * 255).toInt()})",
+            color = colorScheme.onSurface,
+            fontSize = 14.sp
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = "Lum: ${"%.2f".format(luminance)}",
+            color = colorScheme.onSurface,
+            fontSize = 14.sp
+        )
     }
 }

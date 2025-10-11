@@ -1,4 +1,4 @@
-# 📸 Color Selector - Detector de Colores con Cámara
+# 📸 Camera Color Detector - Detector de Colores con Cámara
 
 ![Version](https://img.shields.io/badge/version-1.0-blue.svg)
 ![API](https://img.shields.io/badge/API-29%2B-brightgreen.svg)

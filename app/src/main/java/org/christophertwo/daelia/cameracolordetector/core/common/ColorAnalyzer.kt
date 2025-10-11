@@ -18,18 +18,14 @@ class ColorAnalyzer(
 ) : Analyzer {
 
     private var lastAnalysisTime = 0L
-    private val analysisInterval = 500L // Medio segundo entre análisis
+    private val analysisInterval = 500L
 
     override fun analyze(image: ImageProxy) {
         val currentTime = System.currentTimeMillis()
 
-        // Si es bajo demanda, solo analiza cuando se solicite
         if (analyzeOnDemand) {
-            if (shouldAnalyze()) {
-                performAnalysis(image)
-            }
+            if (shouldAnalyze()) performAnalysis(image)
         } else {
-            // Modo continuo pero más lento
             if (currentTime - lastAnalysisTime >= analysisInterval) {
                 performAnalysis(image)
                 lastAnalysisTime = currentTime
