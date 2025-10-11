@@ -21,7 +21,9 @@ import java.util.concurrent.Executors
 fun CameraView(
     ctx: Context = LocalContext.current,
     onColorDetected: (Color, String) -> Unit,
-    onLuminanceDetected: (Double) -> Unit
+    onLuminanceDetected: (Double) -> Unit,
+    captureMode: Boolean = false,
+    shouldCapture: () -> Boolean = { false }
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val cameraProviderFuture = remember { ProcessCameraProvider.getInstance(ctx) }
@@ -45,7 +47,12 @@ fun CameraView(
                     .also {
                         it.setAnalyzer(
                             executor,
-                            ColorAnalyzer(onColorDetected, onLuminanceDetected)
+                            ColorAnalyzer(
+                                onColorDetected = onColorDetected,
+                                onLuminanceDetected = onLuminanceDetected,
+                                analyzeOnDemand = captureMode,
+                                shouldAnalyze = shouldCapture
+                            )
                         )
                     }
 
