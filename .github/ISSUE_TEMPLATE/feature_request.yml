@@ -1,0 +1,37 @@
+name: ✨ Solicitud de funcionalidad
+description: Propón una mejora o nueva funcionalidad
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        El proyecto está declarado como **terminado (v1.0.0)**; las propuestas se
+        revisarán para futuras versiones.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema o necesidad
+      description: ¿Qué problema resuelve esta propuesta?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solución propuesta
+      description: Describe cómo imaginas la funcionalidad.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas (opcional)
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: He revisado que no existe una solicitud duplicada.
+          required: true
+        - label: La propuesta respeta la arquitectura Clean Architecture + MVI del proyecto.
+          required: true

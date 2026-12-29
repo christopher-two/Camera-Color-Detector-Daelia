@@ -1,0 +1,54 @@
+name: 🐛 Reporte de bug
+description: Informa un comportamiento inesperado en Camera Color Detector
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar a mejorar el proyecto. Antes de abrir un reporte, revisa los issues existentes.
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del problema
+      description: ¿Qué ocurrió y qué esperabas que ocurriera?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Abrir la app...
+        2. Conceder permiso...
+        3. Apuntar la cámara...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Dispositivo / emulador
+      placeholder: "Ej. Galaxy Tab S10 FE, Android 16; o Emulador API 37"
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: Versión de la app
+      placeholder: "Ej. 1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs o capturas (opcional)
+      description: Adjunta logcat, capturas o video si es útil.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: He revisado que no existe un issue duplicado.
+          required: true
+        - label: Este reporte no contiene información sensible.
+          required: true

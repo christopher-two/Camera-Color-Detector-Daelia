@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Reporte privado de seguridad
+    url: https://github.com/christopher-two/Camera-Color-Detector-Daelia/security/advisories/new
+    about: No publiques vulnerabilidades en issues públicos. Usa este enlace confidencial.
+  - name: 📄 Documentación y guía de contribución
+    url: https://github.com/christopher-two/Camera-Color-Detector-Daelia/blob/master/CONTRIBUTING.md
+    about: Revisa la arquitectura, convenciones y flujo de trabajo antes de contribuir.
