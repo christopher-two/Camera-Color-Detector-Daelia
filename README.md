@@ -2,7 +2,7 @@
 
 ![Version](https://img.shields.io/badge/version-1.0-blue.svg)
 ![API](https://img.shields.io/badge/API-29%2B-brightgreen.svg)
-![Kotlin](https://img.shields.io/badge/Kotlin-1.9+-purple.svg)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.5+-purple.svg)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-✓-green.svg)
 
 Una aplicación Android moderna que utiliza la cámara del dispositivo para detectar y analizar colores en tiempo real, aplicando conceptos de **matemáticas discretas** en el procesamiento de imágenes digitales.
@@ -333,7 +333,7 @@ La aplicación sigue el patrón **MVVM (Model-View-ViewModel)** con arquitectura
 ## 🛠 Tecnologías Utilizadas
 
 ### Core
-- **Kotlin 1.9+** - Lenguaje de programación
+- **Kotlin 2.5+** - Lenguaje de programación
 - **Jetpack Compose** - UI declarativa moderna
 - **Material Design 3** - Sistema de diseño
 

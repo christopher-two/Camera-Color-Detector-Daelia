@@ -2,7 +2,6 @@ package org.christophertwo.daelia.cameracolordetector.core.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -14,14 +13,16 @@ import com.materialkolor.dynamiccolor.ColorSpec
 
 @Composable
 fun CameraColorDetectorTheme(
+    seedColor: Color = Color(0xFF102820),
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
     DynamicMaterialTheme(
-        seedColor = Color(0xFFFFC107),
+        seedColor = seedColor,
         isDark = darkTheme,
         style = PaletteStyle.Expressive,
         specVersion = ColorSpec.SpecVersion.SPEC_2025,
+        animate = true,
         content = {
             Surface(
                 color = colorScheme.background,

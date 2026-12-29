@@ -1,4 +1,4 @@
-package org.christophertwo.daelia.cameracolordetector.core.ui.components
+package org.christophertwo.daelia.cameracolordetector.feature.camera.presentation.camera.components
 
 import android.content.Context
 import androidx.camera.core.CameraSelector
@@ -14,16 +14,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import org.christophertwo.daelia.cameracolordetector.core.common.ColorAnalyzer
+import org.christophertwo.daelia.cameracolordetector.feature.camera.data.analyzer.ColorAnalyzer
 import java.util.concurrent.Executors
 
 @Composable
 fun CameraView(
     ctx: Context = LocalContext.current,
     onColorDetected: (Color, String) -> Unit,
-    onLuminanceDetected: (Double) -> Unit,
-    captureMode: Boolean = false,
-    shouldCapture: () -> Boolean = { false }
+    onLuminanceDetected: (Double) -> Unit
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val cameraProviderFuture = remember { ProcessCameraProvider.getInstance(ctx) }
@@ -46,10 +44,10 @@ fun CameraView(
                         it.setAnalyzer(
                             executor,
                             ColorAnalyzer(
-                                onColorDetected = onColorDetected,
-                                onLuminanceDetected = onLuminanceDetected,
-                                analyzeOnDemand = captureMode,
-                                shouldAnalyze = shouldCapture
+                                onColorDetected = { sample ->
+                                    onColorDetected(Color(sample.argb), sample.hex)
+                                },
+                                onLuminanceDetected = onLuminanceDetected
                             )
                         )
                     }

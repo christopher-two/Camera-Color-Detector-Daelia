@@ -1,4 +1,4 @@
-package org.christophertwo.daelia.cameracolordetector.feature.camera
+package org.christophertwo.daelia.cameracolordetector.feature.camera.presentation.camera.state
 
 import androidx.compose.ui.graphics.Color
 

@@ -1,35 +1,30 @@
-package org.christophertwo.daelia.cameracolordetector.core.common
+package org.christophertwo.daelia.cameracolordetector.feature.camera.data.analyzer
 
 import android.graphics.Bitmap
 import android.graphics.Color.blue
 import android.graphics.Color.green
 import android.graphics.Color.red
+import android.os.SystemClock
 import androidx.camera.core.ImageAnalysis.Analyzer
 import androidx.camera.core.ImageProxy
-import androidx.compose.ui.graphics.Color
 import androidx.core.graphics.get
 import androidx.palette.graphics.Palette
+import org.christophertwo.daelia.cameracolordetector.feature.camera.domain.model.ColorSample
 
 class ColorAnalyzer(
-    private val onColorDetected: (Color, String) -> Unit,
+    private val onColorDetected: (ColorSample) -> Unit,
     private val onLuminanceDetected: (Double) -> Unit,
-    private val analyzeOnDemand: Boolean = false,
-    private val shouldAnalyze: () -> Boolean = { true }
+    private val analysisIntervalMs: Long = 800L
 ) : Analyzer {
 
     private var lastAnalysisTime = 0L
-    private val analysisInterval = 500L
 
     override fun analyze(image: ImageProxy) {
-        val currentTime = System.currentTimeMillis()
+        val currentTime = SystemClock.elapsedRealtime()
 
-        if (analyzeOnDemand) {
-            if (shouldAnalyze()) performAnalysis(image)
-        } else {
-            if (currentTime - lastAnalysisTime >= analysisInterval) {
-                performAnalysis(image)
-                lastAnalysisTime = currentTime
-            }
+        if (currentTime - lastAnalysisTime >= analysisIntervalMs) {
+            performAnalysis(image)
+            lastAnalysisTime = currentTime
         }
 
         image.close()
@@ -63,16 +58,13 @@ class ColorAnalyzer(
         }
     }
 
-    private fun colorDetected(
-        bitmap: Bitmap
-    ) {
-        Palette.from(bitmap).generate { palette ->
-            val dominantSwatch = palette?.dominantSwatch
-            dominantSwatch?.let {
-                val color = Color(it.rgb)
-                val hex = String.format("#%06X", (0xFFFFFF and it.rgb))
-                onColorDetected(color, hex)
-            }
+    private fun colorDetected(bitmap: Bitmap) {
+        Palette.from(bitmap).generate().dominantSwatch?.let {
+            val colorSample = ColorSample(
+                argb = it.rgb,
+                hex = String.format("#%06X", (0xFFFFFF and it.rgb))
+            )
+            onColorDetected(colorSample)
         }
     }
 }

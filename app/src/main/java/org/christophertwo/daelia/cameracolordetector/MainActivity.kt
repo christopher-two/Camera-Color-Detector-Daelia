@@ -4,8 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import org.christophertwo.daelia.cameracolordetector.core.ui.theme.CameraColorDetectorTheme
-import org.christophertwo.daelia.cameracolordetector.feature.camera.CameraRoot
+import org.christophertwo.daelia.cameracolordetector.feature.camera.presentation.camera.CameraRoute
 import org.koin.compose.viewmodel.koinViewModel
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            CameraColorDetectorTheme(content = { CameraRoot(viewModel = koinViewModel()) })
+            CameraRoute(viewModel = koinViewModel())
         }
     }
 }
